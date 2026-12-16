@@ -16,7 +16,7 @@
 | Manual source, with tap-a-line sync | Tested with live LRCLIB search | Works with any player today, no account needed. |
 | LRCLIB lyrics, cached, with saved offset per track | Tested | Free, no key, covers many songs Spotify lacks. |
 | Word-by-word fill | Tested, on by default | Uses LRCLIB word timings or LRC word tags, otherwise runs evenly across the line. |
-| Meaning mode | Tested with made-up notes, needs a Genius key | Lyrics beside their Genius notes. Follows the song, or tap a highlighted line. |
+| Meaning mode | Working with real Genius notes | Lyrics beside their Genius notes. Follows the song, or tap a highlighted line. |
 | Music video detection and tap-to-sync | Tested with real video details | Videos run to different timings than the album versions the lyrics were made for. |
 | Five experimental album art styles | Tested on real covers | To pick a favourite from. |
 | Microphone source | Built, behind `VITE_ENABLE_MIC` | AudD accepts browser recordings (checked), but no real song has been recognised through it yet. |
