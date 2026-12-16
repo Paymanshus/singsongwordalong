@@ -1,0 +1,4 @@
+# Server-side secrets for Pages Functions. Copy to .dev.vars for local use.
+# In production, add them as encrypted variables in the Pages project settings.
+GENIUS_ACCESS_TOKEN=
+AUDD_API_TOKEN=

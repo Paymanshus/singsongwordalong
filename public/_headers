@@ -1,0 +1,8 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.scdn.co https://*.spotifycdn.com https://*.mzstatic.com; font-src 'self'; connect-src 'self' https://accounts.spotify.com https://api.spotify.com https://lrclib.net; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+  Permissions-Policy: screen-wake-lock=(self), microphone=(self), camera=(), geolocation=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+
+/sw.js
+  Cache-Control: no-cache
