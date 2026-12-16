@@ -13,24 +13,33 @@ Big synced lyrics for whatever you're playing on Spotify. Prop your phone up sid
 - **Handles music videos** too. They run on different timings, so tap once to line the lyrics up.
 - **Keeps your screen on**, and installs to your Home Screen.
 
-## Who can use it
+## Trying it vs. using it with Spotify
 
-- **Without signing in:** anyone! Choose "Pick a song yourself", search, and tap Start when the music does.
-- **With Spotify:** only people I've added, since Spotify caps personal apps at five (sorry). You can always run your own copy though, it's quick.
+**The [live app](https://singsongwordalong.pages.dev) works for anyone, without Spotify.** Choose "Pick a song yourself", search, and tap Start when the music does.
 
-There's no account to make and no tracking. Your Spotify sign-in stays in your browser.
+**To have it follow your Spotify, you'll need your own copy.** Spotify only lets a personal app sign in five people, and the live one is for me and a few friends (sorry). So you'll have to be slightly technical, or have a coding agent that is.
 
 ## Run your own
 
-You need Node 22+, Spotify Premium, and a client ID from the [Spotify dashboard](https://developer.spotify.com/dashboard) with `http://127.0.0.1:5173/callback` as a redirect URI (Spotify doesn't accept `localhost`).
+You need Spotify Premium, Node 22+, and a few minutes. Your copy uses your own Spotify app, so there are no keys of mine in here, and yours stay on your side.
 
-```bash
-npm install
-cp .env.example .env.local   # paste in your client ID
-npm run dev
+**With a coding agent:** paste this into Claude Code, Codex, Cursor, or whatever you use. You'll only have to do the logins.
+
+```text
+Install this app for me by following https://raw.githubusercontent.com/Paymanshus/singsongwordalong/main/INSTALL.md
 ```
 
-Deploying it, adding a Genius key, and the reasoning behind most decisions are in [docs/GUIDE.md](docs/GUIDE.md). The full feature list is in [FEATURES.md](FEATURES.md).
+**By hand:** create an app in the [Spotify dashboard](https://developer.spotify.com/dashboard) with `http://127.0.0.1:8788/callback` as a redirect URI (Spotify doesn't accept `localhost`), then:
+
+```bash
+git clone https://github.com/Paymanshus/singsongwordalong.git
+cd singsongwordalong
+npm install
+cp .env.example .env.local   # paste in your client ID
+npm run preview              # http://127.0.0.1:8788
+```
+
+That runs it on your computer. To get it on your phone, put your copy on Cloudflare Pages (it's free): the steps are in [INSTALL.md](INSTALL.md). For everything else there's [docs/GUIDE.md](docs/GUIDE.md), and the full feature list is in [FEATURES.md](FEATURES.md).
 
 ## Credits
 

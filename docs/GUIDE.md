@@ -104,18 +104,18 @@ To add a player, implement `NowPlayingSource` in `src/sources/types.ts` and regi
 
 ## Decisions I made
 
-- **Position uses the time of the response, not Spotify's `timestamp`.** You asked for `timestamp` plus `progress_ms`, but Spotify documents `timestamp` as when playback last changed (play, pause, skip), so adding it would put lyrics minutes off. Small differences between polls are eased in and larger ones snap.
+- **Position uses the time of the response, not Spotify's `timestamp`.** Adding `timestamp` to `progress_ms` looks like the obvious approach, but Spotify documents `timestamp` as when playback last changed (play, pause, skip), so it would put lyrics minutes off. Small differences between polls are eased in and larger ones snap.
 - **The wake lock ignores songs completely.** It is held for as long as the toggle is on, including while paused, and is retaken whenever the browser drops it.
 - **Next song:** the app checks again just after a song should end, and preloads the queued song's lyrics and colours.
 - **Album art colours are the default**, with Evergreen (green on black) as the fallback. Five experimental ways to read a cover live in `src/lib/artStyles.ts`; to drop one, delete its entry from `ART_STYLES`.
-- **Contrast beats colour matching.** Any theme, yours included, is adjusted until the current line reaches 9:1 against every part of the gradient, and dimmed lines 5:1. Mostly pale covers switch to black text.
+- **Contrast beats colour matching.** Any theme, custom ones included, is adjusted until the current line reaches 9:1 against every part of the gradient, and dimmed lines 5:1. Mostly pale covers switch to black text.
 - **A manual view switch lasts until you next rotate.**
 - **Blank lines shorter than 4 seconds are skipped** so "♪" doesn't flash between verses.
 - **A lyrics match more than 10 seconds off in length is shown unsynced**, since it's probably a different recording.
 - **Word-by-word fill is on by default.** It uses real word timings when LRCLIB has them, and otherwise runs evenly across the line.
 - **Music videos are recognised by their artwork.** Spotify reports them as ordinary tracks, but their cover is a widescreen frame stored under its own image prefix (`ab6742d3`). That isn't documented, so it could change. Their lyrics stay synced even when lengths differ, and one tap on the line being sung lines them up. The correction is remembered for that video.
 - **Meaning uses Genius's API, not a scraper.** Genius answers servers with a human check, and its terms forbid scraping. The API has the same notes. It is called only while Meaning is on.
-- **The title links back to Spotify and the cover is never cropped**, as its design guidelines ask. They also say not to blur artwork, which the experimental Blurred cover style does as a background. They also ask for the Spotify logo, which I left out because you wanted no logos.
+- **The title links back to Spotify and the cover is never cropped**, as its design guidelines ask. They also say not to blur artwork, which the experimental Blurred cover style does as a background. They also ask for the Spotify logo, which is left out because this app uses no logos.
 - **Lyrics and Genius notes are cached** in the browser for up to 90 and 7 days.
 
 ## Next ideas
