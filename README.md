@@ -46,3 +46,5 @@ That runs it on your computer. To get it on your phone, put your copy on Cloudfl
 Lyrics come from [LRCLIB](https://lrclib.net), and notes from [Genius](https://genius.com). Built with React, Vite, and Cloudflare Pages.
 
 This is a personal, non-commercial project with no affiliation to Spotify or Genius. If something's off or you have an idea, open an issue :)
+
+The code is under the [MIT license](LICENSE). Lyrics, Genius notes, and album art belong to their owners, and Spotify and Genius have their own terms.
